@@ -1,0 +1,294 @@
+ClearTerms — Implementation Plan
+
+ClearTerms ("Know the real cost of your loan.", renamed from Parakh) is a mobile-first Progressive Web App that lets first-time borrowers and small shop owners photograph any loan offer in English, Hindi, or Marathi to see its true APR, hidden fees, and warning signs — explained in plain language and spoken aloud in seconds. Grounded in the principle "AI reads, code calculates", ClearTerms pairs Gemini 4 Neon extraction and Gemini Decisions API (gemini-decision-2) policy checks with deterministic TypeScript math, a live camera-and-voice counter advisor (Gemini 4 Live), and Firebase Firestore scan history.
+Executive Summary
+
+    Core Pipeline: Capture or upload a loan offer → Gemini 4 Neon extracts structured terms and 0–1000 bounding boxes → Deterministic Calculator computes true APR (bisection solver), total repayment, flat-vs-reducing trap, late-fee impact, and prepayment cost → Rules Layer + Decisions API (gemini-decision-2) scores predatory warning signs and offer integrity with zero output tokens → Gemini 4 Neon writes a plain-language verdict using only computed numbers + 3 questions to ask the lender → spoken aloud in English (en-IN), Hindi (hi-IN), or Marathi (mr-IN).
+
+    Headline Experience ("Friend at the Counter"): A real-time camera + voice advisor powered by Gemini 4 Live (v1beta server-bridged WebSocket) that watches streamed frames (~1 FPS), answers "what if I'm late once?" by invoking the deterministic calculator via function calling, and falls back to tap-to-record voice if live streaming drops.
+
+    Persistent History & Safety: Firebase Firestore + Google Sign-In saves user scan history, computed workings, and post-disbursal SMS/passbook mismatch checks (no raw loan images stored in Firestore). All results remain strictly informational — using "mismatch" and "warning sign", never "illegal" or "scam" — with clear disclaimers and 1930 helpline / RBI directory guidance.
+
+User Review & Critical Decisions
+
+Confirmed Phase 1 Decisions (No code has been written yet — awaiting your approval to begin setup and implementation.)
+
+    Brand: Renamed from Parakh to ClearTerms.
+
+    AI Stack (Paid Key Required): Gemini 4 Neon (gemini-4-neon) + Gemini Decisions API (gemini-decision-2) only — no free-tier Flash Lite fallback.
+
+    Scope: Full pipeline + Live camera voice advisor (gemini-4-live).
+
+    Persistence: Firebase Firestore + Google Sign-In for scan history (overrides the original zero-database note).
+
+Prerequisites Before Build Begins (Setup Gates)
+
+    Paid API Key Confirmation: Because gemini-4-neon is a paid-tier model, you will be prompted to confirm/select a billing-enabled API key before Gemini calls are wired up.
+
+    Firebase Terms & Provisioning: Before implementing Firestore and Google Auth, you will see the Firebase setup prompt to accept terms and provision the database.
+
+    SDK Upgrade: Using the Decisions API (ai.decisions.create) requires upgrading @google/genai to >= 3.2.0 and initializing dedicated v1beta server clients for Decisions (gemini-decision-2), Live (gemini-4-live), and TTS (gemini-3.8-flash-lite-tts).
+
+    Image Privacy & Sample Data: Only use fictional sample documents during testing and demos; avoid storing raw document photos in Firestore (only structured terms, computed figures, and compact flags are saved).
+
+    Recommended Default — Demo Mode: Include a zero-API-call Demo Mode toggle (and URL flag) preloaded with the 4 fictional sample offers (English flat-rate trap, Hindi hidden fee + insurance, Marathi prepayment penalty, English fair offer) so pitches and offline previews work reliably even without live quota.
+
+    Recommended Default — Voice Priority: Use gemini-4-live native speech during live counter sessions, gemini-3.8-flash-lite-tts (server-side WAV) for reading scan verdicts aloud in en-IN, hi-IN, and mr-IN, and browser speechSynthesis strictly as an offline fallback.
+
+    Recommended Default — Model & Rules Config: Centralize all model IDs, risk thresholds, and tolerance windows in editable configuration blocks so rates can be updated without changing calculator code.
+
+1. Overview & Core Concept
+
+    What It Does: ClearTerms turns dense English, Hindi, or Marathi loan offers (BNPL, micro-loan, EMI, or instant-loan app screenshots) into an auditable breakdown: Advertised vs. True APR, exact rupee extra cost, interactive photo evidence highlights, shop-owner "days of earnings" equivalents, calibrated warning flags, a spoken plain-language verdict, a 3-question "Ask the Lender" script, a live voice-and-camera advisor, and a post-disbursal SMS/passbook mismatch check.
+
+    Target Audience / Persona: First-time borrowers and small shop owners in India deciding at a loan counter in minutes — often reading regional-language fine print slowly or relying on spoken explanations.
+
+    Key Value & Real Differentiation:
+
+        No Prompt Skill Needed: Always inspects flat-vs-reducing interest, processing fees, mandatory insurance, late-fee compounding, prepayment penalties, and predatory app signals automatically.
+
+        Same Offer, Same Answer: Every rupee and percentage is computed by deterministic TypeScript math (repeatable and auditable), never hallucinated by AI.
+
+        Evidence on the Paper: Tapping any calculated figure illuminates the exact bounding-box line on the uploaded offer photo along with the formula used.
+
+        Built for the Moment: Spoken aloud in Marathi, Hindi, or English and translated into everyday shop-owner earnings.
+
+        Honest Fair-Rate Context: Includes a benchmark comparison view clearly labeled as seeded illustrative sample data.
+
+2. User Experience & Visual Design
+Key User Flows
+
+    Zero-State & Instant Demo Entry: Opens directly to a crisp daylight-legible home screen with a single dominant action (Scan Loan Offer), a secondary Live Counter Advisor trigger, language switcher (English · हिंदी · मराठी), and 4 quick-load fictional sample offers for zero-friction testing.
+
+    Capture & Analyze: User takes a photo via camera (capture="environment"), uploads an image, or chooses a sample. ClearTerms runs extraction + deterministic calculation + Decisions API policy checks, displaying clear stage progress (Reading paper → Checking math → Reviewing warning signs → Preparing explanation).
+
+    Audit Result Screen (Single-Scroll Verdict):
+
+        Verdict Headline & Spoken Playback: Clear traffic-light risk verdict (Red: Warning Signs Found, Yellow: Check Before Signing, Green: Looks Clear) paired with explicit label + icon (never color alone), one-tap Listen Aloud button, and plain-language summary.
+
+        Advertised vs. Real Comparison: Large side-by-side tabular APR figures (e.g., 12.00% flat vs 25.40% true APR), extra cost in ₹, flat-rate trap callout, and printed-APR mismatch warning.
+
+        Show Your Working (Interactive Evidence): On mobile, expandable photo drawer / top card; on desktop, side-by-side sticky offer photo + calculation ledger. Tapping any number highlights its normalized [ymin, xmin, ymax, xmax] region on the image and opens the exact formula trail.
+
+        Shop-Owner Units: Inline editable daily earnings input (e.g., ₹800/day) that dynamically translates the EMI and extra cost into "days of shop earnings".
+
+        What-If Simulator: Interactive controls for "1 late payment" and "Prepay early at month N" powered instantaneously by the shared deterministic calculator.
+
+        Warning Signs & Predatory App Checks: Unboxed checklist covering hidden fees, insurance bundling, compounding penalties, missing KFS/APR, contact/SMS/photo permission requests, personal UPI repayment, and upfront disbursal fees — showing RBI directory guidance and the 1930 cybercrime helpline when relevant.
+
+        Ask the Lender Script: 3 concise, copyable/playable questions tailored to the detected gaps in the user's chosen language.
+
+    Live "Friend at the Counter" Mode: Full-height camera preview with subtle audio waveform, live transcript caption, language selector, start/stop controls, and automatic visual/numeric callout cards whenever the advisor invokes the calculator tool (e.g., "If you miss one EMI, total extra cost is ₹1,420"). Includes a Tap to Record fallback button if WebSocket live mode disconnects.
+
+    Post-Disbursal Check ("Did They Keep Their Word?"): Upload a bank SMS or passbook screenshot tied to a saved offe
+    r (or standalone). Gemini 4 Neon extracts amount received and date; deterministic code compares it with the promised net disbursal and flags any undisclosed deductions.
+
+    Saved Scan History & Benchmarks: Google Sign-In enables saving, reopening, filtering (by risk level or language), deleting past analyses from Firestore, and comparing true APRs against the clearly labeled seeded fair-rate benchmark chart.
+
+Visual Identity & Theme
+
+    Aesthetic Direction: Calm Daylight Editorial Fintech — high-contrast, trustworthy, and effortless to read under harsh shop-counter glare. Inspired by modern public-interest financial receipts and clean Indian civic utility tools (no dark cyberpunk dashboards, no cluttered cards-within-cards).
+
+    Color Palette & Mood (60–30–10 Rule):
+
+        60% Neutral Canvas: Crisp cool off-white --background: #F7F8FA for outdoor legibility.
+
+        30% Structural Surfaces: Clean white --surface: #FFFFFF, subtle hairline dividers #E2E8F0, slate ink --foreground: #0F172A, muted secondary copy #475569.
+
+        10% Accent & Semantic Signaling: Deep trustworthy slate-indigo --primary: #1E3A5F for CTAs and active tabs; semantic pairs always combining color + explicit icon + text label:
+
+            Clear / Low Risk: #0F766E text on #F0FDFA surface.
+
+            Caution / Check Terms: #B45309 text on #FFFBEB surface.
+
+            Warning Signs Found: #B91C1C text on #FEF2F2 surface.
+
+    Typography & Hierarchy:
+
+        Display & Headings: Plus Jakarta Sans (600–700 weight, text-wrap: balance, tight tracking).
+
+        Body & Multilingual Prose: DM Sans paired with Noto Sans Devanagari so English, Hindi, and Marathi share balanced stroke weight and line height (1.55–1.65).
+
+        Financial Data & Formula Working: IBM Plex Mono with font-variant-numeric: tabular-nums so APR percentages, rupee columns, and EMI workings align cleanly.
+
+    Layout, Ergonomics & Anti-Slop Discipline:
+
+        Mobile-First Thumb Zone (375px–430px): Compact top bar (52px) + fixed bottom 4-tab bar (Scan · Live · Check · History, 64px with safe-area padding) keeping aggregate sticky chrome under 15% of viewport height; all interactive buttons and rows meet
+
+                
+
+              
+
+        touch targets.
+
+        Full Desktop Expansion (1440px): Clean 3-zone top navigation bar (Wordmark — 4 single-line links — 1 primary Sign-In / Scan CTA) and spacious max-w-7xl 2-column split view pairing the interactive offer photo with the scrollable calculation & verdict ledger.
+
+        Zero-Pill Metadata: Dates, languages, tenure, and lender type render as clean unboxed text separated by · (never pill badge sandwiches or thick border-l-4 accent bars). Single-level card elevation only.
+
+        Persistent Quiet Disclaimer: Footer states clearly that ClearTerms is informational only, flags warning signs rather than legal verdicts, and provides no financial or legal advice.
+
+    Interactive Feedback & Motion: Smooth compositor-only (transform, opacity) transitions (
+
+            
+
+          
+
+    ), subtle SVG progress rings during scan stages, interactive bounding-box highlight pulse only when a figure is tapped, non-blocking offline banner when connectivity drops, in-app PWA install prompt, and clear recoverable error messages (including API key/quota or mic/camera permission guidance).
+
+3. Key Product Decisions & Trade-Offs
+
+    AI Reads, Deterministic Code Calculates:
+
+        Chosen Approach: Keep all APR math, flat-vs-reducing conversion, late-fee compounding, prepayment simulation, and disbursal comparison in a pure TypeScript module with zero AI imports and comprehensive Vitest unit tests.
+
+        Why: Eliminates arithmetic hallucinations, ensures the exact same offer always produces the exact same numbers, and allows the Gemini 4 Live advisor to compute "what-if" scenarios reliably via function calling.
+
+        Alternatives Considered: Letting the LLM estimate APR directly (rejected due to inconsistency and non-auditability).
+
+    Gemini 4 Neon + Decisions API Split Responsibilities:
+
+        Chosen Approach: Gemini 4 Neon handles multimodal OCR/extraction (structured JSON + bounding boxes), plain-language multilingual explanations, "Ask the Lender" scripts, and SMS text extraction. Gemini Decisions API (gemini-decision-2) runs batched calibrated noul (yes/no), choice (offer type/repayment channel), and score (severity rubric) checks over the extracted JSON and image in a single call with zero output tokens.
+
+        Why: Pairs deep multimodal reading accuracy with fast, calibrated, repeatable policy classification (confidence + probabilities) that complements the deterministic rules engine.
+
+        Trade-Off: Requires a billing-enabled paid API key and @google/genai >= 3.2.0 (v1beta endpoint for Decisions, Live, and TTS).
+
+    Server-Bridged Live WebSocket (gemini-4-live):
+
+        Chosen Approach: Express + WebSocket bridge on the Node.js server holds the GEMINI_API_KEY and manages the liveAi.live.connect session (apiVersion: "v1beta"), streaming 16kHz PCM audio up, 24kHz PCM audio down, JPEG frames at
+
+                
+
+              
+
+        , and routing toolCall requests directly through the shared calculator.
+
+        Why: Guarantees the API key never reaches the browser, avoids client SDK exposure, and keeps tool execution deterministic and auditable. Includes a tap-to-record fallback if the live socket drops.
+
+    Firebase Firestore for Scan History (No Raw Images Stored):
+
+        Chosen Approach: Client-side Firebase SDK with Google Sign-In (signInWithPopup), explicit firestoreDatabaseId, strict per-user Firestore security rules, and compact documents holding extracted fields, computed metrics, rules flags, Decisions API scores, localized verdict text, and disbursal check results (omitting base64 photo blobs).
+
+        Why: Keeps documents well under Firestore's 1MB limit, protects borrower privacy, minimizes read/write quota usage, and syncs history across devices.
+
+        Alternatives Considered: Storing full photos in Firestore (rejected for privacy and 1MB document limit); localStorage only (overridden by your Phase 1 choice).
+
+    Single Cloud Run Service (Node.js + Express + TypeScript):
+
+        Chosen Approach: One Express TypeScript server builds/serves the Vite React PWA and hosts all /api/* endpoints plus the /live WebSocket on port 3000 (deployable to Cloud Run asia-south1).
+
+        Why: Simplifies deployment, enables HTTPS automatically (mandatory for mobile camera & mic), and avoids CORS complexity.
+
+    Installable PWA Architecture:
+
+        Chosen Approach: Integrate vite-plugin-pwa with proper 192×192, 512×512, maskable (10–15% safe zone), and 180×180 PNG apple-touch-icon assets, Workbox runtime font caching, online/offline indicator, and an in-app install button (handling both Android/Chromium prompt and iOS Safari instructions).
+
+4. Technical Architecture & Data Strategy (Technical Reference)
+System & Component Architecture
+Text
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│                     ClearTerms Mobile-First PWA (React)                  │
+│  ┌────────────┐ ┌──────────────┐ ┌─────────────────┐ ┌────────────────┐ │
+│  │  Scan Tab  │ │   Live Tab   │ │  Disbursal Tab  │ │  History Tab   │ │
+│  │ Cam/Upload │ │ 1 FPS Video  │ │ SMS/Passbook vs │ │ Firestore Sync │ │
+│  │ + 4 Samples│ │ + 16kHz Mic  │ │  Saved Offer    │ │ + Benchmarks   │ │
+│  └─────┬──────┘ └──────┬───────┘ └────────┬────────┘ └───────┬────────┘ │
+│        │               │                  │                  │          │
+│  ┌─────▼───────────────▼──────────────────▼────┐   ┌─────────▼────────┐ │
+│  │ Shared Deterministic Calculator & Rules     │   │ Firebase Client  │ │
+│  │ • Bisection APR & Flat-vs-Reducing Solver   │   │ • Google Sign-In │ │
+│  │ • Late-Fee, Prepay & Shop-Earnings Engine   │   │ • Firestore CRUD │ │
+│  │ • Rules Config (red / yellow / green)       │   │ • Strict Rules   │ │
+│  │ • Working Trail + Unit Tests (Vitest)       │   └──────────────────┘ │
+│  └─────────────────────┬───────────────────────┘                        │
+└────────────────────────┼────────────────────────────────────────────────┘
+                         │ HTTPS / WSS (API keys never leave server)
+┌────────────────────────▼────────────────────────────────────────────────┐
+│                 Node.js + Express + TypeScript Server                   │
+│  ┌──────────────────┐ ┌──────────────────┐ ┌─────────────────────────┐ │
+│  │ POST /api/analyze│ │POST /api/calculate│ │   WS /api/live          │ │
+│  │ • SHA-256 cache  │ │ • Deterministic  │ │ • gemini-4-live bridge  │ │
+│  │ • 429 backoff    │ │   APR & what-if  │ │ • Audio 16k in / 24k out│ │
+│  └────────┬─────────┘ └──────────────────┘ │ • Function calls → calc │ │
+│           │                                └────────────┬────────────┘ │
+│  ┌────────▼─────────────────────────────────────────────▼────────────┐ │
+│  │             Google Gen AI SDK Server Clients (`@google/genai`)    │ │
+│  │  • Extraction & Explanation: `gemini-4-neon` (Interactions API)   │ │
+│  │  • Calibrated Policy Gates:  `gemini-decision-2` (`v1beta`)       │ │
+│  │  • Verdict Narration TTS:    `gemini-3.8-flash-lite-tts` (`v1beta`)│ │
+│  │  • Live Voice + Vision:      `gemini-4-live` (`v1beta`)           │ │
+│  └───────────────────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Data Model & State
+
+    Client Scan State: Active language (en-IN | hi-IN | mr-IN), Demo Mode flag, uploaded image preview data URL (ephemeral in browser memory only), extraction JSON with normalized [ymin, xmin, ymax, xmax] bounding boxes, deterministic calculation output + working trail, rules flags, Decisions API calibrated results, generated verdict + 3 lender questions, active highlighted field ID, editable shop daily earnings (₹), and live what-if parameters (late occurrences, prepay month).
+
+    Decisions API (gemini-decision-2) Question Batch: Sent once per offer scan with both the offer image and serialized extraction JSON:
+
+        noul gates: requests_sensitive_permissions (contacts/photos/SMS/camera), demands_upfront_fee, repayment_to_personal_account, missing_kfs_or_apr, flat_rate_language_present.
+
+        choice classification: offer_category (bnpl | micro_loan | emi | instant_app | other).
+
+        score rubric: overall_risk_clarity (4-level ordered rubric from transparent formal terms to multiple severe warning signs).
+
+    Firestore Collections (strictly scoped per authenticated userId; no base64 images stored):
+
+        users/{uid}: Display preferences (preferred language, default daily shop earnings).
+
+        users/{uid}/scans/{scanId}: Lender name (nullable), language, created timestamp, offer category, advertised rate summary, computed true APR, total repayment, extra cost, overall risk level (red | yellow | green), extracted terms JSON (validated max lengths), deterministic flags array, Decisions API calibrated summary, localized verdict text, 3 lender questions, and optional post-disbursal check summary.
+
+        users/{uid}/scans/{scanId}/checks/{checkId}: Follow-up disbursal verification entries (expected net disbursal, actual SMS amount received, undisclosed deduction delta, check status, timestamp).
+
+    Security Rules Strategy: Blueprint-synchronized schema validation in firebase-blueprint.json + hardened firestore.rules enforcing authentication, owner-only read/write (request.auth.uid == userId), allowed field lists, strict type/size limits, and bounded list queries (limit(25)), linted with @firebase/eslint-plugin-security-rules before deployment.
+
+Interactive Component & State Mapping
+
+    Capture & Sample Selector: Validates image type/size, computes SHA-256 hash to reuse cached results for duplicate scans, switches seamlessly into zero-API Demo Mode when selecting one of the 4 fictional sample offers, and resets highlight/what-if states cleanly on new input.
+
+    Evidence Highlight Overlay: Converts Gemini 0–1000 [ymin, xmin, ymax, xmax] coordinates relative to the rendered image bounds; clicking a figure row activates its matching box and reveals the formula trail, and tapping a box scrolls/selects its corresponding figure row.
+
+    Deterministic What-If Controls: Sliders/steppers for daily shop earnings, missed/late payments, and early prepayment month execute the shared calculator instantaneously in client memory (no API round-trip).
+
+    Spoken Verdict Player: Requests cached/server WAV from POST /api/speak (gemini-3.8-flash-lite-tts in en-IN/hi-IN/mr-IN), tracks play/pause/stop state cleanly, and falls back to browser speechSynthesis if TTS fails or offline.
+
+    Live Counter Advisor: Uses useRef-backed AudioContexts (16kHz input capture, 24kHz gapless scheduled nextStartTime output playback) and ≤ 1 FPS JPEG canvas frames; intercepts toolCall events (calculate_true_apr, simulate_late_payment, simulate_prepayment) to run deterministic math and return functionResponses immediately; handles interrupted signals by clearing queued playback buffers; cleanly tears down camera/mic tracks and closes the session on exit.
+
+    Post-Disbursal Mismatch Checker: Calls POST /api/verify-disbursal (gemini-4-neon extracts received credit & fee mentions from SMS/passbook screenshot), links to any saved Firestore scan (or manual loan amount), and deterministically computes undisclosed deduction difference + flags mismatches.
+
+    Error Recovery: Clear inline states for missing/invalid API keys, 429 rate limits (exponential backoff with jitter — never tight loops), camera/microphone permission denials, unreadable blurry images, and network offline mode.
+
+Key Request Sequences
+
+    Offer Scan (POST /api/analyze): Image base64 + chosen language + daily earnings → SHA-256 cache lookup → parallel/chained Gemini 4 Neon structured extraction (response_format JSON Schema + bounding boxes) → Deterministic Calculator + Rules Layer → Gemini Decisions API (gemini-decision-2, v1beta) calibrated batch evaluation → Gemini 4 Neon plain-language explanation & 3 questions (strictly constrained to computed numbers via system instruction) → returns unified payload to client → optional save to Firestore.
+
+    Spoken Verdict (POST /api/speak): Verdict text + locale (en-IN | hi-IN | mr-IN) → gemini-3.8-flash-lite-tts (v1beta, response_format: { type: "audio" }) → returns 24kHz WAV (audio/wav) for instant playback.
+
+    Live Counter Session (WS /api/live): Client opens WebSocket → server connects liveAi.live.connect (gemini-4-live, v1beta, responseModalities: [Modality.AUDIO], inputAudioTranscription, outputAudioTranscription, calculator function declarations) → bidirectional audio + 1 FPS frames → live tool execution via deterministic calculator → synchronized audio + caption + numeric overlay updates.
+
+Phased Execution Order (Once Approved)
+
+    [PRIORITY NOTE: Implement Production & Gemini-Ecosystem Add-Ons #1 (GeminiNumericGuard), #2 (LiveVisionGovernor), and #3 (Cloud Run Security & Quota Shield) at TOP PRIORITY integrated into Phases 2–6 below; implement #4 (Signed "Counter Promise" QR Receipt) ONLY AFTER #1–#3 and core end-to-end flows are complete.]
+
+    Production & Gemini-Ecosystem Add-On USPs (48h Approved Scope):
+
+        1. GeminiNumericGuard (Numeric Hallucination Firewall) [PRIORITY 1 — MUST BUILD]: Pure TypeScript post-verification middleware (~120 LOC + Vitest suite) validating all Latin (0–9) and Devanagari (०–९) numbers (including Indian lakh/crore formatting) in Gemini verdicts and Live transcripts against deterministic calculator outputs, with deterministic template fallback and a UI "Math-Verified" indicator.
+
+        2. LiveVisionGovernor (Frame-Diff + Blur Gate + Context Seed) [PRIORITY 2 — MUST BUILD]: Client 32×32 canvas frame-diffing + sharpness gate before sending JPEG frames to gemini-4-live (~80% Live vision token savings), plus automatic injection of scanned offer JSON into the Live session system prompt for instant multi-turn Q&A.
+
+        3. Cloud Run Security & Quota Shield [PRIORITY 3 — MUST BUILD]: Short-lived HMAC WebSocket session ticket (POST /api/session) gating WS /api/live, magic-byte image validation (JPEG/PNG/WebP <= 4MB), per-IP/UID token-bucket rate limiter, helmet CSP & Permissions-Policy headers, regex PII log/storage scrubber, circuit breaker around Decisions/TTS calls, non-root Dockerfile, and GCP Secret Manager (--set-secrets) deploy script.
+
+        4. Signed "Counter Promise" QR Receipt [PRIORITY 4 — BUILD AFTER #1–#3]: Server HMAC-SHA256 signed receipt over (offer_hash + computed_APR + promised_net_disbursal + timestamp) rendered as a downloadable QR Audit Card that auto-loads and cryptographically verifies inside the Post-Disbursal Mismatch Checker (zero raw images stored).
+
+    Setup & Gates: Upgrade @google/genai (>= 3.2.0), install runtime dependencies (ws, firebase, helmet, qrcode, vite-plugin-pwa, vitest, @firebase/eslint-plugin-security-rules), confirm paid API key flow, and configure .env / optional Firebase.
+
+    Core Math, NumericGuard, Config & Tests: Build centralized model/rules config, shared TypeScript types (OfferExtraction, CalculationResult, DecisionEvaluation), deterministic APR/fee/rules engine with full working trails, GeminiNumericGuard (Priority #1) with Latin + Devanagari unit tests, 4 fictional sample offers with ground-truth bounding boxes, and passing Vitest suite.
+
+    Backend APIs & Quota/Security Shield: Express TypeScript server with Cloud Run Security & Quota Shield (Priority #3: helmet CSP, magic-byte validation, IP/UID rate limiter, POST /api/session HMAC WS ticket, circuit breaker, PII regex scrubber), /api/analyze, /api/calculate, /api/verify-disbursal, /api/speak, and /api/live WebSocket bridge, SHA-256 cache, and backoff handling.
+
+    Persistence & Firebase Security Layer: Hybrid localStorage/IndexedDB fallback + optional Firebase Google Sign-In, firebase-blueprint.json, ESLint-verified firestore.rules, and structured error handling.
+
+    Mobile-First PWA Frontend & LiveVisionGovernor: Branded ClearTerms assets + PWA manifest/icons, responsive thumb-zone shell, Scan/Verdict/Evidence Highlight UI with "Math-Verified" badge, Shop-Owner units & What-If simulator, Post-Disbursal checker, History & Benchmark views, and Live Counter Advisor powered by LiveVisionGovernor (Priority #2: 32×32 frame-diff + blur gate + scanned offer context seed).
+
+    Post-Priority Stretch & Final Cloud Run Polish: Once Priorities #1–#3 and core flows pass verification, add Signed "Counter Promise" QR Receipt (Priority #4: POST /api/receipt/sign & /api/receipt/verify + QR card), finalize non-root Dockerfile + GCP Secret Manager deploy script, and run unit tests, security checks, and production build verification.
