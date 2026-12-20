@@ -1,0 +1,13 @@
+# Never copy local secrets, git history, or build artifacts into container
+.env
+.env.*
+.git
+.gitignore
+node_modules
+dist
+dist-server
+coverage
+tests
+*.md
+*.txt
+.DS_Store

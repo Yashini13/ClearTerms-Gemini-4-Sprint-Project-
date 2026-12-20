@@ -1,0 +1,10 @@
+{
+  "upfrontFeeYellowPct": 3.0,
+  "upfrontFeeRedPct": 6.0,
+  "flatRateTrapMinDeltaPct": 4.0,
+  "aprMismatchThresholdPct": 0.5,
+  "highFixedLateFeeInr": 500,
+  "lowConfidenceThreshold": 0.65,
+  "numericGuardRupeeTolerance": 2,
+  "numericGuardAprTolerancePct": 0.15
+}

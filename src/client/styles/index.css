@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 60% Neutral Daylight Canvas */
+  --bg-canvas: #F7F8FA;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+
+  /* 30% Structural Surfaces */
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2E8F0;
+
+  /* 10% Primary Action & Traffic-Light Semantic Pairs */
+  --accent-primary: #1E3A5F;
+  --risk-green-fg: #0F766E;
+  --risk-green-bg: #F0FDFA;
+  --risk-green-border: #99F6E4;
+
+  --risk-yellow-fg: #B45309;
+  --risk-yellow-bg: #FFFBEB;
+  --risk-yellow-border: #FDE68A;
+
+  --risk-red-fg: #B91C1C;
+  --risk-red-bg: #FEF2F2;
+  --risk-red-border: #FECACA;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

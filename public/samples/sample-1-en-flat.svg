@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#FCFBF7"/>
+  <rect x="32" y="28" width="736" height="944" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="32" y="28" width="736" height="40" rx="8" fill="#FEF2F2"/>
+  <text x="400" y="54" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#991B1B">SAMPLE ILLUSTRATIVE LOAN OFFER — FICTIONAL LENDER FOR DEMO ONLY</text>
+
+  <!-- Header y: 85..155 -->
+  <text x="64" y="116" font-family="sans-serif" font-size="28" font-weight="800" fill="#0F172A">QuickKhata Merchant Finance</text>
+  <text x="64" y="142" font-family="sans-serif" font-size="14" fill="#475569">Fictional NBFC Demo Offer Sheet · Ref: QK-DEMO-2026-01 · Counter Instant Credit</text>
+  <line x1="64" y1="164" x2="736" y2="164" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Headline Advertised Rate Banner y: 180..250, x: 64..736 -> norm [180, 80, 250, 920] -->
+  <rect x="64" y="180" width="672" height="70" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="84" y="210" font-family="sans-serif" font-size="14" font-weight="600" fill="#1E3A8A">SPECIAL COUNTER RATE OFFER</text>
+  <text x="84" y="236" font-family="monospace" font-size="22" font-weight="700" fill="#1E3A8A">Interest Rate: Only 1.00% per month (12.00% p.a. Flat Rate)</text>
+
+  <!-- Core Loan Table -->
+  <!-- Row 1 Sanctioned Amount: y 275..325, x 64..736 -> norm [275, 80, 325, 920] -->
+  <rect x="64" y="275" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="306" font-family="sans-serif" font-size="16" fill="#334155">1. Loan Amount Sanctioned (Principal)</text>
+  <text x="716" y="306" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 1,00,000</text>
+
+  <!-- Row 2 Upfront Processing Fee: y 325..375, x 64..736 -> norm [325, 80, 375, 920] -->
+  <rect x="64" y="325" width="672" height="50" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="356" font-family="sans-serif" font-size="16" fill="#334155">2. Processing &amp; Documentation Fee (Deducted Upfront)</text>
+  <text x="716" y="356" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#B45309">Rs. 2,000 (2.0%)</text>
+
+  <!-- Row 3 Net Disbursed: y 375..425, x 64..736 -> norm [375, 80, 425, 920] -->
+  <rect x="64" y="375" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="406" font-family="sans-serif" font-size="16" fill="#334155">3. Net Cash Disbursed to Bank Account</text>
+  <text x="716" y="406" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 98,000</text>
+
+  <!-- Row 4 Tenure: y 425..475, x 64..736 -> norm [425, 80, 475, 920] -->
+  <rect x="64" y="425" width="672" height="50" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="456" font-family="sans-serif" font-size="16" fill="#334155">4. Repayment Tenure</text>
+  <text x="716" y="456" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">12 Months (Monthly EMI)</text>
+
+  <!-- Row 5 Monthly EMI: y 475..525, x 64..736 -> norm [475, 80, 525, 920] -->
+  <rect x="64" y="475" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="506" font-family="sans-serif" font-size="16" fill="#334155">5. Monthly Installment (EMI = Principal/12 + 1% Flat Interest)</text>
+  <text x="716" y="506" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 9,333 / month</text>
+
+  <!-- Fine Print Section -->
+  <text x="64" y="572" font-family="sans-serif" font-size="16" font-weight="700" fill="#0F172A">Terms, Charges &amp; Fine Print:</text>
+
+  <!-- Late Fee Box: y 590..650, x 64..736 -> norm [590, 80, 650, 920] -->
+  <rect x="64" y="590" width="672" height="60" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="80" y="616" font-family="sans-serif" font-size="14" fill="#334155">• Late Payment Charge: Rs. 600 flat bounce charge + 2.0% simple monthly overdue interest</text>
+  <text x="80" y="638" font-family="sans-serif" font-size="14" fill="#334155">  if EMI is unpaid past 3 grace days.</text>
+
+  <!-- Prepayment Box: y 665..725, x 64..736 -> norm [665, 80, 725, 920] -->
+  <rect x="64" y="665" width="672" height="60" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="80" y="691" font-family="sans-serif" font-size="14" fill="#334155">• Early Foreclosure / Prepayment Charge: 3.0% on outstanding principal if closed before</text>
+  <text x="80" y="713" font-family="sans-serif" font-size="14" fill="#334155">  month 12 (minimum lock-in: 3 months).</text>
+
+  <!-- Missing APR / Flat Calculation Note: y 740..800, x 64..736 -> norm [740, 80, 800, 920] -->
+  <rect x="64" y="740" width="672" height="60" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="80" y="766" font-family="sans-serif" font-size="13" fill="#475569">• Interest is calculated on the entire initial sanctioned amount of Rs. 1,00,000 for all 12 months.</text>
+  <text x="80" y="788" font-family="sans-serif" font-size="13" fill="#475569">• Annualized Reducing Percentage Rate (APR / KFS): Not separately stated on counter slip.</text>
+
+  <text x="64" y="936" font-family="sans-serif" font-size="12" fill="#64748B">Fictional Sample Offer #1 (English Flat-Rate Trap) · Generated for ClearTerms Audit Verification</text>
+</svg>

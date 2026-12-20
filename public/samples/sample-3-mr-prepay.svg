@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#FCFBF7"/>
+  <rect x="32" y="28" width="736" height="944" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="32" y="28" width="736" height="40" rx="8" fill="#FEF2F2"/>
+  <text x="400" y="54" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#991B1B">SAMPLE ILLUSTRATIVE LOAN OFFER — केवळ डेमोसाठी काल्पनिक कर्ज पत्र</text>
+
+  <text x="64" y="116" font-family="sans-serif" font-size="28" font-weight="800" fill="#0F172A">सह्याद्री पे-लेटर फायनान्स (Sahyadri Pay-Later)</text>
+  <text x="64" y="142" font-family="sans-serif" font-size="14" fill="#475569">व्यापारी उपकरण व किराणा भांडवल कर्ज · क्र.: SPL-DEMO-MR-03 (Fictional Sample)</text>
+  <line x1="64" y1="164" x2="736" y2="164" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Stated Rate Banner: y 180..240 -> norm [180, 80, 240, 920] -->
+  <rect x="64" y="180" width="672" height="60" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="84" y="216" font-family="sans-serif" font-size="20" font-weight="700" fill="#1E3A8A">जाहीर व्याजदर (Stated Rate): 15.00% प्रतिवर्ष · KFS APR: नमूद नाही</text>
+
+  <!-- Row 1 Sanctioned: y 260..310 -> norm [260, 80, 310, 920] -->
+  <rect x="64" y="260" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="291" font-family="sans-serif" font-size="16" fill="#334155">1. मंजूर कर्ज रक्कम (Sanctioned Amount)</text>
+  <text x="716" y="291" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 60,000</text>
+
+  <!-- Row 2 Upfront Fee: y 310..360 -> norm [310, 80, 360, 920] -->
+  <rect x="64" y="310" width="672" height="50" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="341" font-family="sans-serif" font-size="16" fill="#334155">2. प्रक्रिया व कागदपत्र शुल्क (प्रथम कपात / Upfront Deduction)</text>
+  <text x="716" y="341" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#B45309">Rs. 2,100 (3.5%)</text>
+
+  <!-- Row 3 Net Received: y 360..410 -> norm [360, 80, 410, 920] -->
+  <rect x="64" y="360" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="391" font-family="sans-serif" font-size="16" fill="#334155">3. प्रत्यक्ष हातात मिळणारी रक्कम (Net Received)</text>
+  <text x="716" y="391" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 57,900</text>
+
+  <!-- Row 4 Tenure: y 410..460 -> norm [410, 80, 460, 920] -->
+  <rect x="64" y="410" width="672" height="50" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="441" font-family="sans-serif" font-size="16" fill="#334155">4. परतफेड कालावधी (Tenure)</text>
+  <text x="716" y="441" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">18 महिने (18 Months)</text>
+
+  <!-- Row 5 EMI: y 460..515 -> norm [460, 80, 515, 920] -->
+  <rect x="64" y="460" width="672" height="55" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="493" font-family="sans-serif" font-size="16" fill="#334155">5. मासिक हप्ता (Monthly EMI)</text>
+  <text x="716" y="493" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 4,100 / महिना</text>
+
+  <text x="64" y="558" font-family="sans-serif" font-size="16" font-weight="700" fill="#0F172A">महत्त्वाच्या अटी व दंड (Terms &amp; Penalties):</text>
+
+  <!-- Prepayment Penalty Trap Box: y 575..660 -> norm [575, 80, 660, 920] -->
+  <rect x="64" y="575" width="672" height="85" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="80" y="604" font-family="sans-serif" font-size="14" font-weight="700" fill="#991B1B">• मुदतपूर्व परतफेड दंड (Early Prepayment / Foreclosure Penalty):</text>
+  <text x="80" y="628" font-family="sans-serif" font-size="14" fill="#991B1B">  पहिले 6 महिने कर्ज बंद करता येणार नाही (6-month lock-in). त्यानंतर मुदतपूर्व बंद केल्यास</text>
+  <text x="80" y="650" font-family="sans-serif" font-size="14" fill="#991B1B">  उर्वरित मुद्दलावर 5.0% दंड + Rs. 1,000 क्लोजर शुल्क आकारले जाईल.</text>
+
+  <!-- Late Fee Box: y 675..735 -> norm [675, 80, 735, 920] -->
+  <rect x="64" y="675" width="672" height="60" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="80" y="702" font-family="sans-serif" font-size="14" fill="#334155">• उशिरा हप्ता दंड: देय तारखेनंतर 3 दिवसांनी Rs. 450 प्रति हप्ता विलंब शुल्क (साधे व्याज).</text>
+  <text x="80" y="724" font-family="sans-serif" font-size="13" fill="#475569">• वार्षिक प्रभावी व्याजदर (APR / KFS पत्रक): उपलब्ध नाही.</text>
+
+  <text x="64" y="936" font-family="sans-serif" font-size="12" fill="#64748B">Fictional Sample Offer #3 (Marathi Prepayment Lock-In &amp; 5% Foreclosure Penalty)</text>
+</svg>

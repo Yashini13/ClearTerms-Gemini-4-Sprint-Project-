@@ -1,0 +1,105 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedInOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidLocale(val) {
+      return val in ['en-IN', 'hi-IN', 'mr-IN'];
+    }
+
+    function isValidRisk(val) {
+      return val in ['red', 'yellow', 'green'];
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedInOwner(userId);
+      allow create, update: if isSignedInOwner(userId)
+        && request.resource.data.keys().hasOnly([
+          'preferredLanguage',
+          'defaultDailyEarnings',
+          'updatedAt'
+        ])
+        && isValidLocale(request.resource.data.preferredLanguage)
+        && request.resource.data.defaultDailyEarnings is number
+        && request.resource.data.defaultDailyEarnings > 0
+        && request.resource.data.defaultDailyEarnings <= 1000000;
+
+      match /scans/{scanId} {
+        allow get: if isSignedInOwner(userId);
+        allow list: if isSignedInOwner(userId)
+          && request.query.limit <= 25;
+        allow delete: if isSignedInOwner(userId);
+
+        allow create, update: if isSignedInOwner(userId)
+          && request.resource.data.keys().hasOnly([
+            'id',
+            'createdAt',
+            'offerHash',
+            'sampleId',
+            'language',
+            'lenderName',
+            'offerCategory',
+            'statedRate',
+            'rateType',
+            'trueApr',
+            'amountSanctioned',
+            'netReceived',
+            'totalRepayment',
+            'extraCost',
+            'overallRisk',
+            'extraction',
+            'calculation',
+            'flags',
+            'decisionSummary',
+            'verdictText',
+            'lenderQuestions',
+            'mathVerified'
+          ])
+          && request.resource.data.id is string
+          && request.resource.data.id.size() <= 100
+          && request.resource.data.offerHash is string
+          && request.resource.data.offerHash.size() <= 160
+          && isValidLocale(request.resource.data.language)
+          && isValidRisk(request.resource.data.overallRisk)
+          && request.resource.data.verdictText is string
+          && request.resource.data.verdictText.size() <= 2000
+          && request.resource.data.lenderQuestions is list
+          && request.resource.data.lenderQuestions.size() <= 5
+          && request.resource.data.trueApr is number
+          && request.resource.data.netReceived is number;
+
+        match /checks/{checkId} {
+          allow get: if isSignedInOwner(userId);
+          allow list: if isSignedInOwner(userId)
+            && request.query.limit <= 25;
+          allow delete: if isSignedInOwner(userId);
+
+          allow create, update: if isSignedInOwner(userId)
+            && request.resource.data.keys().hasOnly([
+              'id',
+              'createdAt',
+              'expectedNet',
+              'actualCredited',
+              'undisclosedDeduction',
+              'variancePercent',
+              'mismatchDetected',
+              'creditDate'
+            ])
+            && request.resource.data.expectedNet is number
+            && request.resource.data.expectedNet >= 0
+            && request.resource.data.actualCredited is number
+            && request.resource.data.actualCredited >= 0;
+        }
+      }
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

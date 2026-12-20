@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#FCFBF7"/>
+  <rect x="32" y="28" width="736" height="944" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="32" y="28" width="736" height="40" rx="8" fill="#F0FDFA"/>
+  <text x="400" y="54" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F766E">SAMPLE ILLUSTRATIVE KEY FACT STATEMENT (KFS) — FICTIONAL FAIR LENDER</text>
+
+  <text x="64" y="116" font-family="sans-serif" font-size="28" font-weight="800" fill="#0F172A">JanSeva Co-op Credit Society</text>
+  <text x="64" y="142" font-family="sans-serif" font-size="14" fill="#475569">Key Fact Statement (KFS) · Small Shop Working Capital · Ref: JSCC-DEMO-04</text>
+  <line x1="64" y1="164" x2="736" y2="164" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Stated Rate & KFS APR Banner: y 180..245 -> norm [180, 80, 245, 920] -->
+  <rect x="64" y="180" width="672" height="65" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="84" y="208" font-family="sans-serif" font-size="15" font-weight="700" fill="#0F766E">Interest Rate: 12.50% p.a. (Reducing Balance Method)</text>
+  <text x="84" y="233" font-family="monospace" font-size="17" font-weight="700" fill="#0F172A">All-Inclusive Annual Percentage Rate (APR): 14.37% p.a.</text>
+
+  <!-- Row 1 Sanctioned: y 265..315 -> norm [265, 80, 315, 920] -->
+  <rect x="64" y="265" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="296" font-family="sans-serif" font-size="16" fill="#334155">1. Loan Amount Sanctioned</text>
+  <text x="716" y="296" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 80,000</text>
+
+  <!-- Row 2 Processing Fee: y 315..365 -> norm [315, 80, 365, 920] -->
+  <rect x="64" y="315" width="672" height="50" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="346" font-family="sans-serif" font-size="16" fill="#334155">2. One-Time Processing Fee (1.0% Deducted Upfront, No Insurance Bundled)</text>
+  <text x="716" y="346" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F766E">Rs. 800 (1.0%)</text>
+
+  <!-- Row 3 Net Disbursed: y 365..415 -> norm [365, 80, 415, 920] -->
+  <rect x="64" y="365" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="396" font-family="sans-serif" font-size="16" fill="#334155">3. Net Cash Disbursed to Borrower Account</text>
+  <text x="716" y="396" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 79,200</text>
+
+  <!-- Row 4 Tenure: y 415..465 -> norm [415, 80, 465, 920] -->
+  <rect x="64" y="415" width="672" height="50" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="446" font-family="sans-serif" font-size="16" fill="#334155">4. Tenure &amp; Repayment Frequency</text>
+  <text x="716" y="446" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">12 Months (Monthly)</text>
+
+  <!-- Row 5 Monthly EMI: y 465..515 -> norm [465, 80, 515, 920] -->
+  <rect x="64" y="465" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="496" font-family="sans-serif" font-size="16" fill="#334155">5. Monthly Reducing-Balance EMI</text>
+  <text x="716" y="496" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 7,126 / month</text>
+
+  <text x="64" y="562" font-family="sans-serif" font-size="16" font-weight="700" fill="#0F172A">Transparent Borrower Protections (Key Fact Statement):</text>
+
+  <!-- Zero Prepayment Box: y 580..635 -> norm [580, 80, 635, 920] -->
+  <rect x="64" y="580" width="672" height="55" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="80" y="613" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F766E">• Prepayment / Foreclosure Penalty: NIL (Rs. 0). Prepay anytime without lock-in.</text>
+
+  <!-- Modest Non-Compounding Late Fee Box: y 650..705 -> norm [650, 80, 705, 920] -->
+  <rect x="64" y="650" width="672" height="55" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="80" y="683" font-family="sans-serif" font-size="14" fill="#334155">• Late Payment Charge: Rs. 250 fixed fee after 5 grace days (non-compounding).</text>
+
+  <text x="64" y="936" font-family="sans-serif" font-size="12" fill="#64748B">Fictional Sample Offer #4 (English Transparent KFS Green Control Offer)</text>
+</svg>

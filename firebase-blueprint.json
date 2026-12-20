@@ -1,0 +1,65 @@
+{
+  "collections": {
+    "users/{userId}": {
+      "ownerAuthRule": "request.auth != null && request.auth.uid == userId",
+      "allowedFields": [
+        "preferredLanguage",
+        "defaultDailyEarnings",
+        "updatedAt"
+      ],
+      "maxListLimit": 1,
+      "storesRawImages": false
+    },
+    "users/{userId}/scans/{scanId}": {
+      "ownerAuthRule": "request.auth != null && request.auth.uid == userId",
+      "allowedFields": [
+        "id",
+        "createdAt",
+        "offerHash",
+        "sampleId",
+        "language",
+        "lenderName",
+        "offerCategory",
+        "statedRate",
+        "rateType",
+        "trueApr",
+        "amountSanctioned",
+        "netReceived",
+        "totalRepayment",
+        "extraCost",
+        "overallRisk",
+        "extraction",
+        "calculation",
+        "flags",
+        "decisionSummary",
+        "verdictText",
+        "lenderQuestions",
+        "mathVerified"
+      ],
+      "forbiddenFields": [
+        "imageBase64",
+        "imagePreviewUrl",
+        "rawImage",
+        "audioBase64"
+      ],
+      "maxVerdictLength": 2000,
+      "maxListLimit": 25,
+      "storesRawImages": false
+    },
+    "users/{userId}/scans/{scanId}/checks/{checkId}": {
+      "ownerAuthRule": "request.auth != null && request.auth.uid == userId",
+      "allowedFields": [
+        "id",
+        "createdAt",
+        "expectedNet",
+        "actualCredited",
+        "undisclosedDeduction",
+        "variancePercent",
+        "mismatchDetected",
+        "creditDate"
+      ],
+      "maxListLimit": 25,
+      "storesRawImages": false
+    }
+  }
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#FCFBF7"/>
+  <rect x="32" y="28" width="736" height="944" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="32" y="28" width="736" height="40" rx="8" fill="#FEF2F2"/>
+  <text x="400" y="54" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#991B1B">SAMPLE ILLUSTRATIVE LOAN OFFER — केवल डेमो हेतु काल्पनिक ऋण पत्र</text>
+
+  <text x="64" y="116" font-family="sans-serif" font-size="28" font-weight="800" fill="#0F172A">प्रगति माइक्रोफाइनेंस (Pragati Microfinance)</text>
+  <text x="64" y="142" font-family="sans-serif" font-size="14" fill="#475569">दुकानदार त्वरित व्यापार ऋण पत्र · संदर्भ: PMF-DEMO-HI-02 (Fictional Sample)</text>
+  <line x1="64" y1="164" x2="736" y2="164" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Stated Rate Banner: y 180..240 -> norm [180, 80, 240, 920] -->
+  <rect x="64" y="180" width="672" height="60" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="84" y="216" font-family="sans-serif" font-size="20" font-weight="700" fill="#1E3A8A">घोषित ब्याज दर (Advertised Rate): 14.00% वार्षिक (फ्लैट)</text>
+
+  <!-- Row 1 Sanctioned: y 260..310 -> norm [260, 80, 310, 920] -->
+  <rect x="64" y="260" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="291" font-family="sans-serif" font-size="16" fill="#334155">1. स्वीकृत ऋण राशि (Sanctioned Loan Amount)</text>
+  <text x="716" y="291" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 50,000</text>
+
+  <!-- Row 2 Processing Fee: y 310..360 -> norm [310, 80, 360, 920] -->
+  <rect x="64" y="310" width="672" height="50" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="341" font-family="sans-serif" font-size="16" fill="#334155">2. प्रोसेसिंग एवं फाइल शुल्क (अग्रिम कटौती / Deducted Upfront)</text>
+  <text x="716" y="341" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#B91C1C">Rs. 2,500 (5.0%)</text>
+
+  <!-- Row 3 Bundled Insurance: y 360..410 -> norm [360, 80, 410, 920] -->
+  <rect x="64" y="360" width="672" height="50" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="84" y="391" font-family="sans-serif" font-size="16" fill="#334155">3. अनिवार्य ऋण सुरक्षा बीमा प्रीमियम (Mandatory Insurance Upfront)</text>
+  <text x="716" y="391" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#B91C1C">Rs. 1,750 (3.5%)</text>
+
+  <!-- Row 4 Net Received: y 410..460 -> norm [410, 80, 460, 920] -->
+  <rect x="64" y="410" width="672" height="50" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="84" y="441" font-family="sans-serif" font-size="16" fill="#334155">4. खाते में प्राप्त शुद्ध राशि (Net Disbursed Amount)</text>
+  <text x="716" y="441" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 45,750</text>
+
+  <!-- Row 5 Tenure & EMI: y 460..515 -> norm [460, 80, 515, 920] -->
+  <rect x="64" y="460" width="672" height="55" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="84" y="493" font-family="sans-serif" font-size="16" fill="#334155">5. अवधि एवं मासिक किस्त (12 महीने · मासिक EMI)</text>
+  <text x="716" y="493" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#0F172A">Rs. 4,750 x 12</text>
+
+  <text x="64" y="558" font-family="sans-serif" font-size="16" font-weight="700" fill="#0F172A">मुख्य शर्तें और दंड नियम (Fine Print):</text>
+
+  <!-- Compounding Late Fee Clause: y 575..645 -> norm [575, 80, 645, 920] -->
+  <rect x="64" y="575" width="672" height="70" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="80" y="603" font-family="sans-serif" font-size="14" font-weight="600" fill="#991B1B">• विलंब दंड (Compounding Late Penalty): किस्त चूकने पर Rs. 500 शुल्क + बकाया राशि पर</text>
+  <text x="80" y="628" font-family="sans-serif" font-size="14" fill="#991B1B">  4.0% प्रतिमाह चक्रवृद्धि ब्याज (compounded monthly) हर माह जुड़ता जाएगा।</text>
+
+  <!-- Predatory App Permissions Clue: y 660..730 -> norm [660, 80, 730, 920] -->
+  <rect x="64" y="660" width="672" height="70" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="80" y="688" font-family="sans-serif" font-size="14" font-weight="600" fill="#991B1B">• ऐप अनुमति शर्त: ऋण सक्रिय करने हेतु मोबाइल कॉन्टैक्ट्स, फोटो गैलरी और SMS पढ़ने की</text>
+  <text x="80" y="713" font-family="sans-serif" font-size="14" fill="#991B1B">  स्थायी अनुमति देना अनिवार्य है। (Mandatory Contacts, Gallery &amp; SMS access)</text>
+
+  <text x="64" y="936" font-family="sans-serif" font-size="12" fill="#64748B">Fictional Sample Offer #2 (Hindi Upfront Deductions + Compounding Fee + App Clue)</text>
+</svg>
